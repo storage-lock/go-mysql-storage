@@ -31,7 +31,8 @@ func NewMysqlStorage(ctx context.Context, options *MysqlStorageOptions) (*MysqlS
 	baseStorageOption := sql_based_storage.NewSqlBasedStorageOptions().
 		SetConnectionManager(options.ConnectionManager).
 		SetSqlProvider(sql_based_storage.NewSql92Provider()).
-		SetTableFullName(options.TableName)
+		SetTableFullName(options.TableName).
+		SetTimeProvider(options.TimeProvider)
 	// 这里的 provider、连接管理器和表名都由本构造函数补齐，NewSqlBasedStorage 的校验不会失败。
 	baseStorage, _ := sql_based_storage.NewSqlBasedStorage(baseStorageOption)
 

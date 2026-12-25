@@ -14,6 +14,10 @@ type MysqlStorageOptions struct {
 
 	// 用于获取数据库连接
 	ConnectionManager storage.ConnectionManager[*sql.DB]
+
+	// TimeProvider 可选的外部时间源（NTP 等）。设置后 GetTime 不再查询数据库；
+	// 不设置则用数据库服务端时间（UNIX_TIMESTAMP(NOW())，秒级）。
+	TimeProvider storage.TimeProvider
 }
 
 func NewMysqlStorageOptions() *MysqlStorageOptions {
@@ -37,6 +41,12 @@ func (x *MysqlStorageOptions) SetTableName(tableName string) *MysqlStorageOption
 
 func (x *MysqlStorageOptions) SetConnectionManager(connManager storage.ConnectionManager[*sql.DB]) *MysqlStorageOptions {
 	x.ConnectionManager = connManager
+	return x
+}
+
+// SetTimeProvider 注入外部时间源，见字段 TimeProvider 的说明。传 nil 表示用服务端时间。
+func (x *MysqlStorageOptions) SetTimeProvider(timeProvider storage.TimeProvider) *MysqlStorageOptions {
+	x.TimeProvider = timeProvider
 	return x
 }
 
