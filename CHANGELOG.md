@@ -47,6 +47,10 @@ _发布日期：2023-08-06_
 
 - fix: update helper
 
-## Unreleased
+## v0.1.2
+_发布日期：2026-12-30_
 
-- build: 升级依赖到 go-storage/go-storage-lock v0.1.0
+### 测试
+
+- 临时探针 zz_* 转正为正式回归测试
+
