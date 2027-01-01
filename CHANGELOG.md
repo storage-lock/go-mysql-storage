@@ -1,6 +1,7 @@
 # Changelog
 
-## Unreleased
+## v0.1.4
+_发布日期：2027-01-01_
 
 - test: `health_test.go` 连真实 MySQL 覆盖健康 / 连接管理器 Shutdown 后 / 零值三条路径。
 
